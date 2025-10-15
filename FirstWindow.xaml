@@ -1,0 +1,22 @@
+﻿<Window x:Class="RepairWPF.FirstWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RepairWPF"
+        mc:Ignorable="d"
+        Title="FirstWindow" Height="450" Width="800">
+    <Grid>
+        <StackPanel>
+            <TextBlock x:Name="WelcomeTextBlock" HorizontalAlignment="Center" FontSize="20" Margin="0,10"/>
+            <TextBlock Text="Заявки:" FontSize="16" Margin="10,0"/>
+            <ListBox x:Name="RequestsListBox" Height="250" Margin="10" 
+                     DisplayMemberPath="DisplayText" 
+                     ItemsSource="{Binding Requests}" 
+                     SelectionChanged="RequestsListBox_SelectionChanged"/>
+            <Button x:Name="EditButton" Content="Редактировать" Click="EditButton_Click" Width="120" Margin="10" Visibility="Collapsed"/>
+            <Button x:Name="DeleteButton" Content="Удалить" Click="DeleteButton_Click" Width="120" Visibility="Collapsed"/>
+            <Button x:Name="AddButton" Content="Добавить" Click="AddButton_Click" Width="120" Margin="0,0,10,0" Visibility="Collapsed"/>
+        </StackPanel>
+    </Grid>
+</Window>
